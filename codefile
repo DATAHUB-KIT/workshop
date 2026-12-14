@@ -1,1 +1,5 @@
-
+from google import genai
+from google.colab import userdata
+GEMINI_API_KEY=userdata.get('pbrkey')
+client=genai.Client(api_key=GEMINI_API_KEY)
+####################################################3
