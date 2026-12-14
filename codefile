@@ -128,3 +128,52 @@ response = client.models.generate_content(
 print("\n========== GEMINI AI RESPONSE ==========\n")
 print(response.text)
 ################################################
+import streamlit as st
+import os
+from dotenv import load_dotenv
+from google import genai
+
+# Load API key
+load_dotenv()
+
+api_key = os.getenv("GEMINI_API_KEY")
+
+# Gemini client
+client = genai.Client(api_key=api_key)
+
+# Streamlit page
+st.set_page_config(
+    page_title="Gemini Hello World",
+   
+)
+
+st.title(" Hello World - Gemini AI")
+st.write("Welcome Gemini AI application!")
+
+# User input
+question = st.text_input(
+    "Enter your question:"
+)
+
+# Generate response
+if st.button("Ask Gemini"):
+
+    if question:
+
+        with st.spinner("Gemini is thinking..."):
+
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.1-flash-lite",
+                    contents=question
+                )
+
+                st.success("Gemini Response")
+                st.write(response.text)
+
+            except Exception as e:
+                st.error(f"Error: {e}")
+
+    else:
+        st.warning("Please enter a question.")
+########################################################################3
