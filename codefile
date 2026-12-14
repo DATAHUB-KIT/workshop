@@ -3,3 +3,50 @@ from google.colab import userdata
 GEMINI_API_KEY=userdata.get('pbrkey')
 client=genai.Client(api_key=GEMINI_API_KEY)
 ####################################################3
+#interactive Agent
+memory = []
+
+prompt_template = """
+You are a helpful AI Assistant.
+
+Previous Conversation:
+{history}
+
+Current User Question:
+{question}
+
+Answer:
+"""
+
+while True:
+
+    question = input("You: ")
+
+    if question.lower() == "exit":
+        print("Chat Ended.")
+        break
+
+    # Convert memory to text
+    history = "\n".join(memory)
+
+    # Build prompt
+    prompt = prompt_template.format(
+        history=history,
+        question=question
+    )
+
+    # Call Gemini
+    response = client.models.generate_content(
+        model="gemini-3.1-flash-lite",
+        contents=prompt
+    )
+
+    answer = response.text
+
+    # Print answer
+    print("\nAgent:", answer)
+    print("-"*70)
+
+    # Save conversation
+    memory.append(f"User: {question}")
+    memory.append(f"Assistant: {answer}")
