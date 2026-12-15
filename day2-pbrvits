@@ -21,3 +21,20 @@ response = client.models.generate_content(
 print("\n========== GEMINI AI RESPONSE ==========\n")
 print(response.text)
 #########################################################
+in google colab
+##########################################################
+from google import genai
+from google.colab import userdata
+GEMINI_API_KEY=userdata.get('pbrkey')
+# Initialize Gemini client
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+# Send prompt to Gemini
+response = client.models.generate_content(
+    model="gemini-3.1-flash-lite",
+    contents="classify sentiment the restaurant is good"
+)
+
+# Display response
+print("\n========== GEMINI AI RESPONSE ==========\n")
+print(response.text)
