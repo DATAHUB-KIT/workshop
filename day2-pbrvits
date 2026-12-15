@@ -39,3 +39,32 @@ response = client.models.generate_content(
 print("\n========== GEMINI AI RESPONSE ==========\n")
 print(response.text)
 ###############################################################3
+one shot prompt
+#################################################################
+from google import genai
+from dotenv import load_dotenv
+import os
+
+# Load API key from .env
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+# Initialize Gemini client
+client = genai.Client(api_key=GEMINI_API_KEY)
+prompt=f"""
+positive: The food is very tasty
+Negative: The food is not tasty
+Neutral : The resturant is good but service not good
+classify sentence the biryani is very tasty
+
+"""
+# Send prompt to Gemini
+response = client.models.generate_content(
+    model="gemini-3.1-flash-lite",
+    contents=prompt
+)
+
+# Display response
+print("\n========== GEMINI AI RESPONSE ==========\n")
+print(response.text)
