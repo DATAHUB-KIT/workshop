@@ -38,3 +38,4 @@ response = client.models.generate_content(
 # Display response
 print("\n========== GEMINI AI RESPONSE ==========\n")
 print(response.text)
+###############################################################3
